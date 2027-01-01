@@ -3869,7 +3869,7 @@ void DrawTMXObjectGroup(const TmxMap *map, Rectangle viewport, TmxLayer layer, R
     if ((map == NULL) || (layer.type != LAYER_TYPE_OBJECT_GROUP) || (tint.a == 0)) return;
 
     const TmxObjectGroup objectGroup = layer.exact.objectGroup;
-    tint = ColorTint(objectGroup.color, tint);
+    if (objectGroup.hasColor) tint = ColorTint(objectGroup.color, tint);
 
     for (int32_t i = 0; i < (int32_t)objectGroup.objectsLength; i++)
     {
